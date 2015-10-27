@@ -16,15 +16,20 @@ JAVA NIO在将磁盘数据拷贝到线程内存的时候，不经过OS内核缓�
 ![JAVA NIO内存映射过程](https://github.com/happyfen/pic/blob/master/JAVANIO/JavaNIO%E5%86%85%E5%AD%98%E6%98%A0%E5%B0%84.jpg)
 
 JAVA NIO内存映射分为三种模式：readonly readwrite private
+
 readonly：只读模式
+
 readwrite：可写模式，可写之后，磁盘文件即时生效
+
 private：读的时候共享，若有线程写，则会拷贝一份数据到该线程的私有内存地址，并且写不反映到磁盘文件中
 
 ##三 JAVA NIO、JAVA IO、内存映射、时间对比
 ###1.内存映射文件
-map方式：读取86M多的文件只需要78毫秒；内存映射文件适合处理的大文件；
+map方式：78毫秒 读取86M多的文件
+
 DirectMemory：321ms
-###2.普通NIO通道：时间为468ms，差距为6倍
+###2.普通NIO通道：
+时间为468ms，差距为6倍
 ```
 内存映射文件适合处理大文件？为什么小文件不适合？
 ```
