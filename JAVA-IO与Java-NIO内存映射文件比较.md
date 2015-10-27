@@ -10,7 +10,8 @@ JAVA IO的调用，需要通过Java线程，触发native方法，调用内核态
 
 ##二 JAVA NIO内存映射文件过程
 JAVA NIO在将磁盘数据拷贝到线程内存的时候，不经过OS内核缓存，在初始建立内存映射的时候，线程的某一段虚拟地址（不属于堆区，该内存空间不受jvm回收影响）和文件对象的某一部分建立起映射关系。当获取这部分数据的时候，则会触发缺页异常，直接将磁盘数据拷贝到线程虚拟内存。？磁盘拷贝？不是速度很慢么？（少了拷贝到os内核缓存的步骤）
-![](media/14458598895174/14459090038060.jpg)￼
+
+![JAVA NIO内存映射过程](https://github.com/happyfen/pic/blob/master/JAVANIO/JavaNIO%E5%86%85%E5%AD%98%E6%98%A0%E5%B0%84.jpg)
 
 JAVA NIO内存映射分为三种模式：readonly readwrite private
 readonly：只读模式
