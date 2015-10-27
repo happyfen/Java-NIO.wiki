@@ -32,10 +32,10 @@ DirectMemory：321ms
 ##四 内存分配
 内存映射文件的缓冲区属于直接缓冲区，包括两种分配方式：
 ###1.内存映射文件实现方式：
-####1）一种是DirectMemory
+####1）DirectMemory
 （ByteBuffer.allocateDirect()），直接内存大小，默认为堆的最大值，MaxDirectMemorySize限制其分配大小；属于堆外内存（**native堆**，调用c语言的malloc，避免native堆与jvm堆之间拷贝数据）；
 回收的话，直接内存不受新生代的影响，只有大量的变量bytebuffer进入老年代触发**fullgc**的时候，才会**回收直接内存**---312ms
-####2）另一种是channel.map
+####2）channel.map
 内存映射文件（java进程直接建立起虚拟地址空间与文件对象的关联映射关系），**不属于堆区**，不受JVM参数影响，通过**系统调用unmap**回收--78ms
 ###2.JAVA NIO分配内存
 ByteBuffer.alocate直接在jvm堆上分配内存--468ms
