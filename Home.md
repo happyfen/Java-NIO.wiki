@@ -3,12 +3,8 @@ JAVA IO分为以字节方式IO，以字符方式IO(字符方式IO本质上是字
 故JAVA IO本质上是面向字节流的IO，对一个文件或者网络的操作是一次性传送完成的。
 同时通过TCP协议的时候，底层有缓存，即sendq与recq的缓存，若sendq满或者recq满等情况都会导致阻塞。cpu资源得不到有效的利用
 
-![JAVA IO过程](https://github.com/happyfen/pic/blob/master/JAVANIO/JavaIO.jpg)
-
 ###二 JAVA NIO
 JAVA NIO是一种NEW IO,主要为了解决 JAVA IO的阻塞问题出现的。
-
-![JAVA NIO内存映射过程](https://github.com/happyfen/pic/blob/master/JAVANIO/JavaNIO%E5%86%85%E5%AD%98%E6%98%A0%E5%B0%84.jpg)
 
 ```
 JAVA IO 面向流 的 I/O 系统一次一个字节地处理数据。一个输入流产生一个字节的数据，一个输出流消费一个字
