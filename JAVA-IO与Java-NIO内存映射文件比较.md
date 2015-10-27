@@ -1,7 +1,7 @@
 ##一 JAVA IO调用过程
 JAVA IO的调用，需要通过Java线程，触发native方法，调用内核态方法，然后读取磁盘上的文件，读取到内核态，最终将数据copy到线程地址空间中。过程如下
 
-![](media/14458598895174/14458690750830.jpg)￼
+![test](https://github.com/happyfen/MarkdownPhotos/blob/master/Res/test.jpg)
 
 如果直接从磁盘IO读取数据，则相当于需要两次缓存的拷贝。
 ```
